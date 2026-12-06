@@ -1,4 +1,4 @@
-// Tests for the page's own logic (badges and scores), run with Node and nothing else:  node tests/js/run.js
+// Tests for the page's own logic (badges, scores and the Together tab), run with Node and nothing else:  node tests/js/run.js
 // The page's files expect a browser, so they're loaded the way the page loads them (one shared global scope) with just
 // enough of a pretend browser for them to load. Each *.test.js file here gets that scope and the `test` function.
 
@@ -8,7 +8,7 @@ const path = require('path');
 const vm = require('vm');
 
 const WEB = path.join(__dirname, '..', '..', 'web', 'js');
-const PAGE_FILES = ['core.js', 'stats.js', 'badges.js', 'badgeart.js'];   // in the page's order; later files use earlier ones
+const PAGE_FILES = ['core.js', 'stats.js', 'badges.js', 'badgeart.js', 'together.js'];   // in the page's order; later files use earlier ones
 
 function fakeElement(){
   const el = {dataset: {}, classList: {add(){}, remove(){}, toggle(){}}, style: {},
