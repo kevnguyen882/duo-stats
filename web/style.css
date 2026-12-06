@@ -64,6 +64,17 @@ button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gol
 .sharerow .bar{grid-area:b;height:12px}.sharerow .v{grid-area:v;font-weight:700;text-align:right}
 .sharerow .split{grid-area:s;font-size:12px;color:var(--muted)}
 .bar.share i{border-radius:0}.bar.share .us{background:linear-gradient(90deg,var(--p1),var(--p2))}.bar.share .rest{background:var(--line)}
+.mss{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ms{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ms .n{font-size:22px;font-weight:800;display:flex;align-items:center;min-height:30px}.ms .n .ic{width:30px;height:30px;margin:0}
+.ms .lbl{color:var(--muted);font-size:12px}.ms .sub{font-size:12px;margin-top:4px}
+.ms[data-match]{cursor:pointer}.ms[data-match]:hover{border-color:var(--gold)}
+.carrybar{height:12px}.carrybar i{border-radius:0}
+.carries{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.carry{border-left:3px solid var(--c);padding-left:10px}.carry .who{color:var(--c);font-weight:700;font-size:13px}
+.carry .n{font-size:28px;font-weight:800}.carry .lbl{color:var(--muted);font-size:12px}.carry .lbl b{font-weight:700}
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.pairgrid,.carries{grid-template-columns:1fr}}
 .sharerow .split .us{color:var(--text);font-weight:600}
 .big .n{font-size:34px;font-weight:800}
 .big .lbl{color:var(--muted);font-size:13px}
