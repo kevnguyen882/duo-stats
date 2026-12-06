@@ -79,7 +79,7 @@ function opggPanel(det, queueId){
   const d = got.data;
   // a set of items, repeats shown once with a count (2 Health Potions), then how often it's picked and won
   const build = b=>{ const n = {}; b.items.forEach(id=>n[id] = (n[id]||0)+1);
-    return `<div class="opb"><div class="items">${Object.entries(n).map(([id,c])=>itemIcon(id, c>1 ? c+'×' : '')).join('')}</div>
+    return `<div class="opb"><div class="items">${Object.entries(n).map(([id,c])=>itemIcon(id, c>1 ? `<span class="opcnt">${c}×</span>` : '')).join('')}</div>
       <div class="opbs"><span class="${b.win>=50?'w':'lo'}">${b.win.toFixed(1)}% WR</span><span>${b.pick.toFixed(1)}% pick</span><span>${f0(b.games)} games</span></div></div>`; };
   const builds = (label, list, cls='') => `<h3 class="${cls}">${label}</h3>${list && list.length ? list.map(build).join('') : '<div class="empty">op.gg has none yet.</div>'}`;
   // single items (boots, the items most often in finished builds), each with its win rate and the % of games it was built in
@@ -104,7 +104,8 @@ function opggPanel(det, queueId){
   const augs = d.augments ? `<h3>Most-picked augments <small class="opnote">% of games picked</small></h3>${['Prismatic','Gold','Silver'].map(tier=>`<div class="augtier">
       <span class="rar ${tier}">${tier}</span><div class="augrow1">${(d.augments[tier]||[]).map(augChip).join('') || '<span class="empty">None yet.</span>'}</div></div>`).join('')}` : '';
   return `<div class="opgg">${head(d)}${d.stale ? '<p class="note">Couldn\'t reach op.gg just now, so these are from the last time it could.</p>' : ''}
-    <div class="lpgrid"><div>${builds('Starting items', d.starter)}${builds('Core build', d.core, 'lpsub')}${boots}${final}</div><div>${skills}${augs ? `<div class="lpsub-gap"></div>${augs}` : ''}</div></div></div>`;
+    <div class="lpgrid lp3"><div>${builds('Starting items', d.starter)}${builds('Core build', d.core, 'lpsub')}</div>
+      <div>${skills}${boots}${final}</div>${augs ? `<div class="lpaugs">${augs}</div>` : ''}</div></div>`;
 }
 
 // ---- a player's card ----
@@ -120,9 +121,9 @@ function liveCard(det, player, color, queueId, isMe){
     ? line(QUEUES[queueId] || 'This mode', agg(inMode)) + line('All modes', agg(mine))
     : `<div class="tts">No saved games on ${champName} yet.</div>`;
   return `<div class="lp ${det.hover?'hovering':''}" style="--c:${color}">
-    <div class="lphead">${icon(det.alias)}<div><div class="who">${isMe ? 'You' : esc(shortName(det.riotId))}${det.hover ? ' <span class="tag">considering…</span>' : ''}</div>
+    <div class="lptop"><div class="lphead">${icon(det.alias)}<div><div class="who">${isMe ? 'You' : esc(shortName(det.riotId))}${det.hover ? ' <span class="tag">considering…</span>' : ''}</div>
       <div class="champ">${champName}</div>${srankStatus(det, player, color)}</div></div>
-    ${history}
+    <div class="lphist">${history}</div></div>
     ${liveShow.opgg ? opggPanel(det, queueId) : ''}
   </div>`;
 }
@@ -176,7 +177,7 @@ function recapPanel(){
       <button class="ghost" data-match="${esc(x.matchId)}">Relive the game</button></div>${rows}</div>`;
 }
 
-let liveHtml = '';
+let liveHtml = '', liveScrolled = '';
 function renderLive(force){
   const box = document.getElementById('livebox');
   if(!box || !lastData) return;
@@ -196,6 +197,16 @@ function renderLive(force){
   else h += `<div class="live" style="margin-top:14px">${cards.map(c=>liveCard(c.det, lastData.players[c.i], COLORS[c.i] || COLORS[0], s.queueId, c.i===me)).join('')}</div>`;
   if(s.phase === 'ChampSelect') h += benchPanel(s);
   if(h !== liveHtml || force){ liveHtml = h; box.innerHTML = h; }   // unchanged: leave it, so hover cards and focus stay put
+  // a champion's build showing for the first time: the page header sits above it, so bring the whole card into view
+  // (once per game and champion, and only if you haven't scrolled yourself)
+  const card = box.querySelector('.lp');
+  if(card && activeTab === 'live' && !box.querySelector('.opgg .spin')){
+    const key = `${s.gameId || ''}|${cards[0].det.alias}`;
+    if(key !== liveScrolled){
+      liveScrolled = key;
+      if(card.getBoundingClientRect().bottom > innerHeight && window.scrollY < 40) card.scrollIntoView({block: 'start', behavior: 'smooth'});
+    }
+  }
 }
 
 function liveTab(){

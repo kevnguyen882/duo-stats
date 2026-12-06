@@ -761,3 +761,35 @@ h1.logo .lg-light{display:none}
 .skgt{color:var(--muted);font-weight:800}
 .opgg h4.opsub{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:10px 0 6px}
 .opfinal .item .w,.opfinal .item .lo{font-weight:700}
+
+/* the Live card, compact so the whole op.gg build fits on one screen: champion and history side by side,
+   then the builds in three columns (items · skills, boots and final items · augments) */
+.lptop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.lptop .lphead .ic{width:52px;height:52px;border-radius:10px}
+.lptop .lphead .champ{font-size:21px;line-height:1.15}
+.lphist .tts:first-child{margin-top:0}
+.lphist .lphidden{margin-top:0}
+.lp .opgg{margin-top:12px;padding-top:10px}
+.lpgrid.lp3{margin-top:10px;gap:12px 22px}
+.lpgrid.lp3 h3.lpsub{margin-top:12px}
+.lp3 .opb{flex-wrap:nowrap;gap:10px;margin-bottom:6px}
+.lp3 .opb .item{position:relative}
+.opcnt{position:absolute;top:-4px;right:0;padding:0 3px;border-radius:4px;font-size:10px;font-weight:800;line-height:14px;
+  color:var(--text);background:var(--panel2);box-shadow:0 0 0 1px var(--line)}
+.lp3 .opbs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 8px;font-size:11.5px;line-height:1.35;white-space:nowrap}
+.lp3 .opbs span:first-child{grid-column:1 / -1;font-size:12.5px}
+.lp3 .skmax{flex-wrap:nowrap;margin-bottom:6px}
+.lp3 .opfinal{gap:6px}
+.lpaugs .augtier{grid-template-columns:1fr;gap:3px;margin-bottom:6px}
+.lpaugs .augtier .rar{padding-top:0}
+.lpaugs .augrow1{grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));gap:4px}
+.lpaugs .augn{padding:2px 7px 2px 3px}
+@media(min-width:980px){.lpgrid.lp3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr)}}
+@media(min-width:761px) and (max-width:979px){.lpgrid.lp3 .lpaugs{grid-column:1 / -1}}
+.lp{scroll-margin-top:72px}   /* clear of the sticky tabs when the Live card scrolls into view */
+.lpaugs .augn .augic{width:20px;height:20px}
+.lpaugs .augtier .rar{font-size:10px;line-height:1.2}
+@media(min-width:761px) and (max-width:979px){
+  .lpgrid.lp3 .lpaugs .augtier{grid-template-columns:64px 1fr;gap:8px;align-items:center}
+  .lpgrid.lp3 .lpaugs .augrow1{grid-template-columns:repeat(3, minmax(0, 1fr))}
+}
